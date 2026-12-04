@@ -4,7 +4,8 @@ date: 2026-12-04T23:03:00+04:00
 draft: false
 tags: ["基因组学", "单细胞", "Google"]
 categories: ["生物大模型"]
-series: ["google-bio-models"]
+series: ["genome-interpretation"]
+series_order: 3
 description: "AlphaGenome 的下一代：条件化模型，按指定的细胞类型或状态预测 DNA 序列和变异的调控效应。"
 ---
 

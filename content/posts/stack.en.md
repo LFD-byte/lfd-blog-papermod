@@ -4,7 +4,8 @@ date: 2026-12-04T23:50:00+04:00
 draft: false
 tags: ["Single-Cell", "Arc Institute"]
 categories: ["Biology Foundation Models"]
-series: ["arc-institute-models"]
+series: ["virtual-cells"]
+series_order: 2
 description: "A single-cell foundation model that uses one set of cells as a prompt to simulate cell state under new conditions at inference time."
 ---
 

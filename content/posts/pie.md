@@ -4,7 +4,8 @@ date: 2026-12-04T23:51:00+04:00
 draft: false
 tags: ["单细胞", "Arc Institute"]
 categories: ["生物大模型"]
-series: ["arc-institute-models"]
+series: ["virtual-cells"]
+series_order: 3
 description: "把任务简化成预测差异表达基因的集合与方向，并引入先验生物学知识，以换取跨场景的泛化能力。"
 ---
 

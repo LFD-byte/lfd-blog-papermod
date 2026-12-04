@@ -4,7 +4,8 @@ date: 2026-12-04T23:46:00+04:00
 draft: false
 tags: ["Genomics", "Arc Institute"]
 categories: ["Biology Foundation Models"]
-series: ["arc-institute-models"]
+series: ["generative-design"]
+series_order: 1
 description: "Arc Institute's genomic foundation model: 40 billion parameters, a 1-million-token context, prediction and design across DNA, RNA and protein."
 ---
 

@@ -4,7 +4,8 @@ date: 2026-12-04T23:50:00+04:00
 draft: false
 tags: ["单细胞", "Arc Institute"]
 categories: ["生物大模型"]
-series: ["arc-institute-models"]
+series: ["virtual-cells"]
+series_order: 2
 description: "用一组细胞作为提示词，在推理时直接模拟新条件下的细胞状态，不需要为每个新场景重新训练。"
 ---
 

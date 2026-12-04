@@ -4,7 +4,8 @@ date: 2026-12-04T23:01:00+04:00
 draft: false
 tags: ["Genomics", "Google"]
 categories: ["Biology Foundation Models"]
-series: ["google-bio-models"]
+series: ["genome-interpretation"]
+series_order: 1
 description: "Google DeepMind's sequence-to-function model: 1 Mb of DNA in, thousands of regulatory signals out."
 ---
 

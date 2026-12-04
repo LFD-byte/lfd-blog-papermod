@@ -4,7 +4,8 @@ date: 2026-12-04T23:47:00+04:00
 draft: false
 tags: ["Genomics", "Arc Institute"]
 categories: ["Biology Foundation Models"]
-series: ["arc-institute-models"]
+series: ["genome-interpretation"]
+series_order: 4
 description: "Rather than generating new sequence, it finds RNA structures and interactions in existing genomes that conventional annotation misses."
 ---
 

@@ -4,7 +4,6 @@ date: 2026-12-04T23:05:00+04:00
 draft: false
 tags: ["医疗 AI", "Google"]
 categories: ["生物大模型"]
-series: ["google-bio-models"]
 description: "基于 Gemma 4 的开放医疗模型，重点从医学问答转向工具调用：查病历、算临床评分、引用文献。"
 ---
 

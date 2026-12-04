@@ -4,7 +4,8 @@ date: 2026-12-04T23:51:00+04:00
 draft: false
 tags: ["Single-Cell", "Arc Institute"]
 categories: ["Biology Foundation Models"]
-series: ["arc-institute-models"]
+series: ["virtual-cells"]
+series_order: 3
 description: "Simplifies the task to predicting the set and direction of differentially expressed genes, and leans on prior biological knowledge to generalise."
 ---
 

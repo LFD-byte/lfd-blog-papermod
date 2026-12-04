@@ -4,7 +4,8 @@ date: 2026-12-04T23:49:00+04:00
 draft: false
 tags: ["Single-Cell", "Arc Institute"]
 categories: ["Biology Foundation Models"]
-series: ["arc-institute-models"]
+series: ["virtual-cells"]
+series_order: 1
 description: "Given a starting transcriptome and a perturbation, predict the resulting shifts in RNA expression. Trained on 270 million cells."
 ---
 

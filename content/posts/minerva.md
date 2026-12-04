@@ -4,7 +4,8 @@ date: 2026-12-04T23:47:00+04:00
 draft: false
 tags: ["基因组学", "Arc Institute"]
 categories: ["生物大模型"]
-series: ["arc-institute-models"]
+series: ["genome-interpretation"]
+series_order: 4
 description: "不生成新序列，而是从已有基因组里找出被常规注释漏掉的 RNA 结构和相互作用。"
 ---
 

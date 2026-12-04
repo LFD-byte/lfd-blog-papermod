@@ -4,7 +4,8 @@ date: 2026-12-04T23:52:00+04:00
 draft: false
 tags: ["生物设计", "Arc Institute"]
 categories: ["生物大模型"]
-series: ["arc-institute-models"]
+series: ["generative-design"]
+series_order: 3
 description: "不是新模型，而是把各种生物 AI 模型串起来的编程框架，用一组抽象原语描述 DNA、RNA、蛋白的设计流程。"
 ---
 

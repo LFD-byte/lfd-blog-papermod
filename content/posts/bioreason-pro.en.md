@@ -4,7 +4,8 @@ date: 2026-12-04T23:54:00+04:00
 draft: false
 tags: ["Proteins", "Arc Institute"]
 categories: ["Biology Foundation Models"]
-series: ["arc-institute-models"]
+series: ["proteins"]
+series_order: 1
 description: "Attaches ESM3 protein embeddings to a language model to predict protein function and lay out the reasoning step by step."
 ---
 

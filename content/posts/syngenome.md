@@ -4,7 +4,8 @@ date: 2026-12-04T23:48:00+04:00
 draft: false
 tags: ["基因组学", "Arc Institute"]
 categories: ["生物大模型"]
-series: ["arc-institute-models"]
+series: ["generative-design"]
+series_order: 2
 description: "用 Evo 把 170 万条真实基因当提示词续写出来的合成 DNA 数据库，按功能、结构域和物种组织。"
 ---
 

@@ -4,7 +4,8 @@ date: 2026-12-04T23:53:00+04:00
 draft: false
 tags: ["蛋白质", "Arc Institute"]
 categories: ["生物大模型"]
-series: ["arc-institute-models"]
+series: ["proteins"]
+series_order: 2
 description: "结合蛋白语言模型与少量单突变、双突变的实验测量，直接跳到含多个突变的高活性变体。"
 ---
 

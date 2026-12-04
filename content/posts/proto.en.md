@@ -4,7 +4,8 @@ date: 2026-12-04T23:52:00+04:00
 draft: false
 tags: ["Biological Design", "Arc Institute"]
 categories: ["Biology Foundation Models"]
-series: ["arc-institute-models"]
+series: ["generative-design"]
+series_order: 3
 description: "Not a new model but a framework that composes existing biological AI models into design programs across DNA, RNA and protein."
 ---
 

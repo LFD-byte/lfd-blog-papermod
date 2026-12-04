@@ -4,7 +4,8 @@ date: 2026-12-04T23:02:00+04:00
 draft: false
 tags: ["Genomics", "Google"]
 categories: ["Biology Foundation Models"]
-series: ["google-bio-models"]
+series: ["genome-interpretation"]
+series_order: 2
 description: "Not a new model but a database: every possible single-base substitution in the human genome, scored in advance with AlphaGenome."
 ---
 

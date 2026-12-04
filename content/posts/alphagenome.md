@@ -4,7 +4,8 @@ date: 2026-12-04T23:01:00+04:00
 draft: false
 tags: ["基因组学", "Google"]
 categories: ["生物大模型"]
-series: ["google-bio-models"]
+series: ["genome-interpretation"]
+series_order: 1
 description: "Google DeepMind 的 DNA 序列到功能模型：输入 100 万碱基，预测数千种调控信号。"
 ---
 

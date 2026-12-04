@@ -4,7 +4,8 @@ date: 2026-12-04T23:53:00+04:00
 draft: false
 tags: ["Proteins", "Arc Institute"]
 categories: ["Biology Foundation Models"]
-series: ["arc-institute-models"]
+series: ["proteins"]
+series_order: 2
 description: "Combines protein language models with a small set of single- and double-mutant measurements to jump straight to hyperactive multi-mutants."
 ---
 

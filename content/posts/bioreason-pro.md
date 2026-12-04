@@ -4,7 +4,8 @@ date: 2026-12-04T23:54:00+04:00
 draft: false
 tags: ["蛋白质", "Arc Institute"]
 categories: ["生物大模型"]
-series: ["arc-institute-models"]
+series: ["proteins"]
+series_order: 1
 description: "把 ESM3 的蛋白嵌入接到语言模型上，预测蛋白功能的同时给出一步步的推理过程。"
 ---
 
