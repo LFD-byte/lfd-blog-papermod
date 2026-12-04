@@ -39,6 +39,20 @@ hugo new content posts/my-new-post.en.md    # 英文
 
 新建一个专题：建好 `content/series/<slug>/_index.md` 和 `_index.en.md`，再把文章的 `series` 指向这个 slug 即可。
 
+## 检索页
+
+`/search/` 把关键词搜索和标签筛选合并在一页：
+
+- 打开就是全部文章列表，不输入也有内容可看。
+- 点标签可多选，多个标签取**交集**；再点一次取消。
+- 关键词先做精确子串匹配（对中文更准），没有命中时才退回 Fuse 的模糊匹配，所以英文拼错也还能搜到。
+- 关键词和标签可以叠加：先选「基因组学」，再输 RNA，就是在该标签内搜索。
+- 筛选条件会写进地址栏，`/search/?tag=单细胞&q=RNA` 这样的链接可以直接分享。
+- 文章列表由 Hugo 构建时生成，禁用 JS 时页面依然可读，只是没有实时筛选。
+
+涉及的文件（均为覆盖主题的同名文件，`themes/PaperMod` 零改动）：`layouts/search.html`、`layouts/index.json`、`assets/js/fastsearch.js`。
+标签总览页 `/tags/` 和单个标签页 `/tags/<标签>/` 仍然保留，只是从顶栏移除了入口。
+
 ## 构建
 
 ```bash

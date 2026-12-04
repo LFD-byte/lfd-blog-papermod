@@ -1,0 +1,16 @@
+{{- /* 覆盖主题的 index.json：只索引文章，并补上 tags、date、description 供检索页筛选用。 */ -}}
+{{- $index := slice -}}
+{{- range (where site.RegularPages "Section" "posts") -}}
+  {{- if not .Params.searchHidden -}}
+    {{- $index = $index | append (dict
+        "title" .Title
+        "permalink" .Permalink
+        "summary" .Summary
+        "description" .Description
+        "content" .Plain
+        "tags" (.Params.tags | default slice)
+        "date" (.Date.Format "2006-01-02")
+    ) -}}
+  {{- end -}}
+{{- end -}}
+{{- $index | jsonify -}}

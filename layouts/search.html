@@ -1,0 +1,60 @@
+{{- /*
+  检索页：搜索框 + 标签多选筛选 + 文章列表，三者实时联动。
+  列表由 Hugo 在构建时渲染，JS 只负责显示/隐藏与排序，因此禁用 JS 时页面依然可读。
+  配套脚本见 assets/js/fastsearch.js（覆盖主题同名文件）。
+*/ -}}
+{{- define "main" }}
+{{- $zh := eq site.Language.Lang "zh" }}
+{{- $posts := where site.RegularPages "Section" "posts" }}
+
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<div class="post-description">{{ . }}</div>{{ end }}
+</header>
+
+<div id="searchbox" class="searchbox browse-search">
+  <input id="searchInput" placeholder="{{ .Params.placeholder | default (cond $zh "输入关键词…" "Type to search…") }}"
+    aria-label="{{ cond $zh "搜索文章" "Search posts" }}" type="search" autocomplete="off" maxlength="64">
+</div>
+
+{{- with site.Taxonomies.tags.ByCount }}
+<div class="browse-tags" id="browseTags" role="group" aria-label="{{ cond $zh "按标签筛选" "Filter by tag" }}">
+  {{- range . }}
+  {{- with .Page }}
+  <button type="button" class="browse-tag" data-tag="{{ .RelPermalink }}" aria-pressed="false">
+    {{ .Title }}<span class="browse-tag-count">{{ len .Pages }}</span>
+  </button>
+  {{- end }}
+  {{- end }}
+</div>
+{{- end }}
+
+<div class="browse-status" id="browseStatus" hidden>
+  <span id="browseCount"></span>
+  <button type="button" class="browse-reset" id="browseReset">{{ cond $zh "重置" "Reset" }}</button>
+</div>
+
+<ul class="browse-list" id="browseList"
+    data-total="{{ len $posts }}"
+    data-label-filtered="{{ cond $zh "筛选出 %s / %s 篇" "%s of %s posts" }}">
+  {{- range $posts.ByDate.Reverse }}
+  {{- $links := slice }}
+  {{- range .Params.tags }}{{ with site.GetPage (printf "/tags/%s" .) }}{{ $links = $links | append .RelPermalink }}{{ end }}{{ end }}
+  <li class="browse-item" data-permalink="{{ .RelPermalink }}" data-tags="{{ delimit $links "|" }}">
+    <div class="browse-item-head">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+      <a class="browse-item-title" href="{{ .RelPermalink }}">{{ .Title }}</a>
+    </div>
+    {{- with .Description }}<p class="browse-item-desc">{{ . }}</p>{{ end }}
+    {{- with .Params.tags }}
+    <p class="browse-item-tags">
+      {{- range . }}{{ with site.GetPage (printf "/tags/%s" .) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}{{ end -}}
+    </p>
+    {{- end }}
+  </li>
+  {{- end }}
+</ul>
+
+<p class="browse-empty" id="browseEmpty" hidden>{{ cond $zh "没有匹配的文章。换个关键词，或取消几个标签试试。" "Nothing matched. Try another keyword, or clear a tag or two." }}</p>
+
+{{- end }}{{/* end main */}}

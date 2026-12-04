@@ -80,21 +80,29 @@ languages:
     title: "LFD 的博客"
     params:
       description: "LFD 的论文阅读与技术笔记"
-      # 首页信息栏（想换成头像 + 简介的样式，把 profileMode.enabled 改为 true）
+      # profileMode 开启时，首页显示头像 + 简介 + 按钮，不再显示文章列表。
+      # 想换回「欢迎语 + 最新文章流」，把 profileMode.enabled 改成 false 即可，
+      # 下面的 homeInfoParams 会重新生效。
       homeInfoParams:
         Title: "论文与技术笔记"
         Content: >
           我把读过的论文记在这里。最近在读基因组学和医学 AI，尤其关心模型怎样评估，以及结果能说明什么。
       profileMode:
-        enabled: false
+        enabled: true
         title: "LFD"
-        subtitle: "一句话介绍自己"
-        imageUrl: ""          # 例如 "/images/avatar.png"（放在 static/images/ 下）
+        subtitle: >
+          论文与技术笔记。最近在读基因组学和医学 AI，尤其关心模型怎样评估，以及结果能说明什么。
+        # 头像：把图片放到 assets/images/ 下，再把路径填到这里，例如 "images/avatar.jpg"。
+        # 留空则不显示头像，只有标题和简介。
+        imageUrl: ""
+        imageTitle: "LFD"
         imageWidth: 120
         imageHeight: 120
         buttons:
           - name: 文章
             url: /posts/
+          - name: 专题
+            url: /series/
           - name: 关于
             url: /about/
     menu:
@@ -102,8 +110,7 @@ languages:
         - {identifier: posts,    name: 文章, pageRef: /posts,    weight: 10}
         - {identifier: series,   name: 专题, pageRef: /series,   weight: 15}
         - {identifier: archives, name: 归档, pageRef: /archives, weight: 20}
-        - {identifier: tags,     name: 标签, pageRef: /tags,     weight: 30}
-        - {identifier: search,   name: 搜索, pageRef: /search,   weight: 40}
+        - {identifier: search,   name: 检索, pageRef: /search,   weight: 40}
         - {identifier: about,    name: 关于, pageRef: /about,    weight: 50}
   en:
     label: "English"
@@ -117,15 +124,19 @@ languages:
         Content: >
           I keep notes here on the papers I read. Lately I’ve been reading about genomics and medical AI, with an eye on how models are evaluated and what their results tell us.
       profileMode:
-        enabled: false
+        enabled: true
         title: "LFD"
-        subtitle: "A one-line introduction"
+        subtitle: >
+          Paper notes and technical writing. Lately: genomics and medical AI, with an eye on how models are evaluated and what their results tell us.
         imageUrl: ""
+        imageTitle: "LFD"
         imageWidth: 120
         imageHeight: 120
         buttons:
           - name: Posts
             url: /en/posts/
+          - name: Series
+            url: /en/series/
           - name: About
             url: /en/about/
     menu:
@@ -133,7 +144,6 @@ languages:
         - {identifier: posts,    name: Posts,   pageRef: /posts,    weight: 10}
         - {identifier: series,   name: Series,  pageRef: /series,   weight: 15}
         - {identifier: archives, name: Archive, pageRef: /archives, weight: 20}
-        - {identifier: tags,     name: Tags,    pageRef: /tags,     weight: 30}
         - {identifier: search,   name: Search,  pageRef: /search,   weight: 40}
         - {identifier: about,    name: About,   pageRef: /about,    weight: 50}
 

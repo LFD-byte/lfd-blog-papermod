@@ -1,0 +1,21 @@
+{{- /* 标签总览：顶栏已无入口，但文章底部的标签、面包屑和搜索引擎仍会到这里。 */ -}}
+{{- define "main" }}
+{{- $zh := eq site.Language.Lang "zh" }}
+
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  <div class="post-description">
+    {{- if $zh }}想把标签和关键词组合起来筛选，用<a href="{{ "search/" | absLangURL }}">检索</a>页。
+    {{- else }}To combine tags with a keyword, use the <a href="{{ "search/" | absLangURL }}">search</a> page.{{ end -}}
+  </div>
+</header>
+
+<div class="browse-tags browse-tags-static">
+  {{- range .Data.Terms.ByCount }}
+  {{- with .Page }}
+  <a class="browse-tag" href="{{ .RelPermalink }}">{{ .Title }}<span class="browse-tag-count">{{ len .Pages }}</span></a>
+  {{- end }}
+  {{- end }}
+</div>
+
+{{- end }}{{/* end main */}}
