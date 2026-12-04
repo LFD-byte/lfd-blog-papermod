@@ -1,0 +1,55 @@
+{{- /*
+  归档页：覆盖主题的 archives.html。
+  按年份分组，每篇文章一行："月-日  标题"。不再显示月份栏和重复的阅读时间、作者。
+*/ -}}
+{{- define "main" }}
+
+{{- $pages := where site.RegularPages "Type" "in" site.Params.mainSections }}
+{{- if site.Params.ShowAllPagesInArchive }}
+{{- $pages = site.RegularPages }}
+{{- end }}
+{{- $zh := eq site.Language.Lang "zh" }}
+
+<header class="page-header">
+  <h1>
+    {{ .Title }}
+    {{- if (.Param "ShowRssButtonInSectionTermList") }}
+    {{- with (site.Home.OutputFormats.Get "rss") }}
+    <a href="{{ .RelPermalink }}" title="RSS" aria-label="RSS">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" height="23">
+        <path d="M4 11a9 9 0 0 1 9 9" />
+        <path d="M4 4a16 16 0 0 1 16 16" />
+        <circle cx="5" cy="19" r="1" />
+      </svg>
+    </a>
+    {{- end }}
+    {{- end }}
+  </h1>
+  <div class="post-description">
+    {{- if $zh }}共 {{ len $pages }} 篇文章{{ else }}{{ len $pages }} {{ cond (eq (len $pages) 1) "post" "posts" }}{{ end -}}
+  </div>
+</header>
+
+{{- range $pages.GroupByDate "2006" }}
+{{- if ne .Key "0001" }}
+<section class="archive-year">
+  <h2 class="archive-year-header" id="{{ .Key }}">
+    <a class="archive-header-link" href="#{{ .Key }}">{{ .Key }}</a>
+    <span class="archive-count">
+      {{- if $zh }}{{ len .Pages }} 篇{{ else }}{{ len .Pages }} {{ cond (eq (len .Pages) 1) "post" "posts" }}{{ end -}}
+    </span>
+  </h2>
+  <ul class="archive-list">
+    {{- range .Pages.ByDate.Reverse }}
+    <li class="archive-item">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+      <a href="{{ .RelPermalink }}">{{ .Title | markdownify }}</a>
+    </li>
+    {{- end }}
+  </ul>
+</section>
+{{- end }}
+{{- end }}
+
+{{- end }}{{/* end main */}}

@@ -278,3 +278,61 @@ summary:focus-visible {
     color: var(--secondary);
     font-variant-numeric: tabular-nums;
 }
+
+/* ---------- 归档页（配合 layouts/archives.html） ---------- */
+.archive-year,
+.archive-year:not(:last-of-type) {
+    margin-top: 2.5rem;
+    border-bottom: 0;
+}
+
+.archive-year-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 0;
+    padding-bottom: 0.55rem;
+    border-bottom: 1px solid var(--tertiary);
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.archive-year-header .archive-count {
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--secondary);
+}
+
+.archive-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.archive-item {
+    display: grid;
+    grid-template-columns: 3.75rem 1fr;
+    column-gap: 1.25rem;
+    align-items: baseline;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.archive-item time {
+    font-size: 0.92rem;
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.archive-item a {
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: var(--primary);
+}
+
+.archive-item a:hover {
+    color: var(--accent);
+}
