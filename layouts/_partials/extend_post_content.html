@@ -1,0 +1,33 @@
+{{- /* 文章正文之后、标签与上下篇之前：所属专题的目录，并高亮当前篇。 */ -}}
+{{- $cur := . }}
+{{- $zh := eq site.Language.Lang "zh" }}
+{{- with .Params.series }}
+{{- range first 1 . }}
+{{- with site.GetPage (printf "/series/%s" .) }}
+{{- $posts := partial "series-posts.html" . }}
+{{- $idx := 0 }}
+{{- range $i, $p := $posts }}{{ if eq $p.RelPermalink $cur.RelPermalink }}{{ $idx = add $i 1 }}{{ end }}{{ end }}
+<aside class="post-series">
+  <div class="post-series-head">
+    {{ if $zh }}专题{{ else }}Series{{ end }}：<a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- if $idx }} <span class="post-series-pos">{{ $idx }} / {{ len $posts }}</span>{{ end }}
+  </div>
+  {{- if gt (len $posts) 10 }}
+  <details class="post-series-details">
+    <summary>{{ if $zh }}展开全部 {{ len $posts }} 篇{{ else }}Show all {{ len $posts }} posts{{ end }}</summary>
+  {{- end }}
+    <ol class="post-series-list">
+      {{- range $posts }}
+      <li{{ if eq .RelPermalink $cur.RelPermalink }} class="is-current" aria-current="page"{{ end }}>
+        {{- if eq .RelPermalink $cur.RelPermalink }}<span>{{ .Title }}</span>
+        {{- else }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ end }}
+      </li>
+      {{- end }}
+    </ol>
+  {{- if gt (len $posts) 10 }}
+  </details>
+  {{- end }}
+</aside>
+{{- end }}
+{{- end }}
+{{- end }}

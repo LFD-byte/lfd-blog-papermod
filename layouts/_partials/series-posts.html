@@ -1,0 +1,10 @@
+{{- /*
+  传入一个专题的 term 页面，返回按阅读顺序排好的文章列表。
+  默认按发布时间正序；如果该专题下每篇文章都写了 series_order，则改按 series_order 排。
+  这样以后往旧专题中间插文章时，不必改发布时间，加一行 series_order 即可。
+*/ -}}
+{{- $posts := .Pages.ByDate -}}
+{{- $n := 0 -}}
+{{- range .Pages }}{{ if .Params.series_order }}{{ $n = add $n 1 }}{{ end }}{{ end -}}
+{{- if and (gt $n 0) (eq $n (len .Pages)) }}{{ $posts = sort .Pages "Params.series_order" "asc" }}{{ end -}}
+{{- return $posts -}}

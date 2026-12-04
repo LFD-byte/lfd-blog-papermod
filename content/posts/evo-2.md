@@ -4,7 +4,7 @@ date: 2026-12-04T23:46:00+04:00
 draft: false
 tags: ["基因组学", "Arc Institute"]
 categories: ["生物大模型"]
-series: ["Arc Institute 模型速览"]
+series: ["arc-institute-models"]
 description: "Arc Institute 的基因组基础模型：400 亿参数、100 万 token 上下文，在 DNA、RNA、蛋白三个层面做预测和生成。"
 ---
 

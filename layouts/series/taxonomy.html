@@ -1,0 +1,37 @@
+{{- /* 专题总览：每个专题一块，含导语和精简目录。覆盖主题默认的标签云式 taxonomy.html。 */ -}}
+{{- define "main" }}
+{{- $zh := eq site.Language.Lang "zh" }}
+
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  {{- if .Description }}
+  <div class="post-description">{{ .Description }}</div>
+  {{- end }}
+</header>
+
+{{- range .Pages.ByWeight }}
+{{- $posts := partial "series-posts.html" . }}
+<section class="series-block">
+  <h2 class="series-block-title">
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    <span class="series-block-meta">
+      {{- if $zh }}{{ len $posts }} 篇{{ else }}{{ len $posts }} {{ cond (eq (len $posts) 1) "post" "posts" }}{{ end }}
+      {{- with .Pages.ByDate.Reverse }} · {{ (index . 0).Date.Format "2006-01-02" }}{{ end -}}
+    </span>
+  </h2>
+  {{- with .Description }}
+  <p class="series-block-desc">{{ . }}</p>
+  {{- end }}
+  <ol class="series-toc series-toc-compact">
+    {{- range first 10 $posts }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{- end }}
+  </ol>
+  {{- if gt (len $posts) 10 }}
+  <p class="series-block-more"><a href="{{ .RelPermalink }}">{{ if $zh }}还有 {{ sub (len $posts) 10 }} 篇{{ else }}{{ sub (len $posts) 10 }} more{{ end }}</a></p>
+  {{- end }}
+  <p class="series-block-more"><a href="{{ .RelPermalink }}">{{ if $zh }}查看专题导读 →{{ else }}Read the introduction →{{ end }}</a></p>
+</section>
+{{- end }}
+
+{{- end }}{{/* end main */}}

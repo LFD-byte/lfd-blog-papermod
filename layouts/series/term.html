@@ -1,0 +1,27 @@
+{{- /* 单个专题：顶部导读（_index.md 正文）+ 正序编号目录，不分页。 */ -}}
+{{- define "main" }}
+{{- $zh := eq site.Language.Lang "zh" }}
+{{- $posts := partial "series-posts.html" . }}
+
+<header class="page-header">
+  <h1>{{ .Title }}</h1>
+  <div class="post-description">
+    {{- if $zh }}专题 · 共 {{ len $posts }} 篇{{ else }}Series · {{ len $posts }} {{ cond (eq (len $posts) 1) "post" "posts" }}{{ end -}}
+  </div>
+</header>
+
+{{- with .Content }}
+<div class="post-content series-intro">{{ . }}</div>
+{{- end }}
+
+<h2 class="series-toc-heading">{{ if $zh }}目录{{ else }}Contents{{ end }}</h2>
+<ol class="series-toc">
+  {{- range $posts }}
+  <li>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{- with .Description }}<span class="series-toc-desc">{{ . }}</span>{{ end }}
+  </li>
+  {{- end }}
+</ol>
+
+{{- end }}{{/* end main */}}

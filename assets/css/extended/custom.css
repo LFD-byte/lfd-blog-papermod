@@ -336,3 +336,195 @@ summary:focus-visible {
 .archive-item a:hover {
     color: var(--accent);
 }
+
+/* ---------- 专题（series） ---------- */
+/* 总览页 /series/ */
+.series-block {
+    padding: 1.6rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.series-block:first-of-type {
+    border-top: 1px solid var(--border);
+    margin-top: 1.5rem;
+}
+
+.series-block-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0 0 0.4rem;
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 600;
+    line-height: 1.35;
+}
+
+.series-block-title a {
+    color: var(--primary);
+}
+
+.series-block-title a:hover {
+    color: var(--accent);
+}
+
+.series-block-meta {
+    flex-shrink: 0;
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    font-weight: 400;
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.series-block-desc {
+    margin: 0 0 0.9rem;
+    color: var(--content);
+    line-height: 1.7;
+}
+
+.series-block-more {
+    margin: 0.7rem 0 0;
+    font-size: 0.92rem;
+}
+
+.series-block-more a {
+    color: var(--accent);
+}
+
+/* 编号目录，总览页与专题页共用 */
+.series-toc {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: series;
+}
+
+.series-toc li {
+    counter-increment: series;
+    position: relative;
+    padding: 0.55rem 0 0.55rem 2.6rem;
+}
+
+.series-toc li::before {
+    content: counter(series, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    top: 0.55rem;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.series-toc a {
+    color: var(--primary);
+    line-height: 1.55;
+}
+
+.series-toc a:hover {
+    color: var(--accent);
+}
+
+.series-toc-compact li {
+    padding-block: 0.3rem;
+}
+
+.series-toc-desc {
+    display: block;
+    margin-top: 0.2rem;
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: var(--secondary);
+}
+
+.series-toc-heading {
+    margin: 2.2rem 0 0.6rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.series-intro {
+    margin-bottom: 0.5rem;
+}
+
+/* 文章页底部的专题导航 */
+.post-series {
+    margin: 2.4rem 0 0;
+    padding: 1rem 1.2rem;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    font-size: 0.97rem;
+}
+
+.post-series-head {
+    padding-bottom: 0.6rem;
+    margin-bottom: 0.3rem;
+    border-bottom: 1px solid var(--border);
+    color: var(--secondary);
+}
+
+.post-series-head a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.post-series-head a:hover {
+    color: var(--accent);
+}
+
+.post-series-pos {
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.post-series-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: pseries;
+}
+
+.post-series-list li {
+    counter-increment: pseries;
+    position: relative;
+    padding: 0.35rem 0 0.35rem 2.3rem;
+    line-height: 1.55;
+}
+
+.post-series-list li::before {
+    content: counter(pseries, decimal-leading-zero);
+    position: absolute;
+    left: 0;
+    font-size: 0.82rem;
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+}
+
+.post-series-list a {
+    color: var(--content);
+}
+
+.post-series-list a:hover {
+    color: var(--accent);
+}
+
+.post-series-list .is-current > span {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+.post-series-list .is-current::before {
+    color: var(--accent);
+}
+
+.post-series-details > summary {
+    cursor: pointer;
+    padding: 0.35rem 0;
+    color: var(--accent);
+}

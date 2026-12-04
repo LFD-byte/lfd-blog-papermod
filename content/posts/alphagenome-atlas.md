@@ -4,7 +4,7 @@ date: 2026-12-04T23:02:00+04:00
 draft: false
 tags: ["基因组学", "Google"]
 categories: ["生物大模型"]
-series: ["Google 生物大模型速览"]
+series: ["google-bio-models"]
 description: "不是新模型，而是一个数据库：把人类基因组所有可能的单碱基替换都用 AlphaGenome 预先算了一遍。"
 ---
 

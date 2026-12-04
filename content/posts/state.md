@@ -4,7 +4,7 @@ date: 2026-12-04T23:49:00+04:00
 draft: false
 tags: ["单细胞", "Arc Institute"]
 categories: ["生物大模型"]
-series: ["Arc Institute 模型速览"]
+series: ["arc-institute-models"]
 description: "给定起始转录组和一种扰动，预测 RNA 表达的变化；在 2.7 亿个细胞上训练。"
 ---
 

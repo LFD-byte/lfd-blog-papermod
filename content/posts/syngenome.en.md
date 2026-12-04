@@ -4,7 +4,7 @@ date: 2026-12-04T23:48:00+04:00
 draft: false
 tags: ["Genomics", "Arc Institute"]
 categories: ["Biology Foundation Models"]
-series: ["Arc Institute Models at a Glance"]
+series: ["arc-institute-models"]
 description: "Synthetic DNA produced by prompting Evo with 1.7 million real genes, organised by function, domain and species."
 ---
 

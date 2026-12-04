@@ -27,6 +27,18 @@ hugo new content posts/my-new-post.md       # 中文
 hugo new content posts/my-new-post.en.md    # 英文
 ```
 
+## 专题（series）
+
+专题是有阅读顺序和导读的文章合集，和标签的分工：**标签负责横向属性**（领域、机构），**专题负责纵向阅读路线**。
+
+- 文章 frontmatter 里写稳定的英文 slug，例如 `series: ["arc-institute-models"]`，中英文都写同一个。
+- 每个专题在 `content/series/<slug>/` 下有一对 `_index.md` / `_index.en.md`，里面写标题、一句话导语（`description`）和正文导读。
+- `weight` 决定专题在总览页 `/series/` 的排列顺序，数字小的在前。
+- 文章默认按发布时间正序排。如果要往旧专题中间插文章，给该专题下**每一篇**都加上 `series_order: 1`、`2`…，模板会改按它排序。
+- 文章页底部会自动出现所属专题的目录并高亮当前篇，不需要手写「相关」链接。
+
+新建一个专题：建好 `content/series/<slug>/_index.md` 和 `_index.en.md`，再把文章的 `series` 指向这个 slug 即可。
+
 ## 构建
 
 ```bash

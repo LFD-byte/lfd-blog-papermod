@@ -28,7 +28,7 @@
     <div class="stat-tile"><span class="stat-num">{{ lang.FormatNumber 0 $avg }}</span><span class="stat-label">{{ cond $zh "篇均字数" "Words per post" }}</span></div>
     <div class="stat-tile"><span class="stat-num">{{ lang.FormatNumber 0 $minutes }}</span><span class="stat-label">{{ cond $zh "总阅读时长（分钟）" "Minutes of reading" }}</span></div>
     <div class="stat-tile"><span class="stat-num">{{ len $tags }}</span><span class="stat-label">{{ cond $zh "标签" "Tags" }}</span></div>
-    <div class="stat-tile"><span class="stat-num">{{ len $series }}</span><span class="stat-label">{{ cond $zh "系列" "Series" }}</span></div>
+    <div class="stat-tile"><span class="stat-num">{{ len $series }}</span><span class="stat-label">{{ cond $zh "专题" "Series" }}</span></div>
   </div>
 
   {{- if gt $count 0 }}
