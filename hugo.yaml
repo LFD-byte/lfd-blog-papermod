@@ -109,7 +109,6 @@ languages:
       main:
         - {identifier: posts,    name: 文章, pageRef: /posts,    weight: 10}
         - {identifier: series,   name: 专题, pageRef: /series,   weight: 15}
-        - {identifier: archives, name: 归档, pageRef: /archives, weight: 20}
         - {identifier: search,   name: 检索, pageRef: /search,   weight: 40}
         - {identifier: about,    name: 关于, pageRef: /about,    weight: 50}
   en:
@@ -143,7 +142,6 @@ languages:
       main:
         - {identifier: posts,    name: Posts,   pageRef: /posts,    weight: 10}
         - {identifier: series,   name: Series,  pageRef: /series,   weight: 15}
-        - {identifier: archives, name: Archive, pageRef: /archives, weight: 20}
         - {identifier: search,   name: Search,  pageRef: /search,   weight: 40}
         - {identifier: about,    name: About,   pageRef: /about,    weight: 50}
 

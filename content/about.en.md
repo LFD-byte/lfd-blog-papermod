@@ -17,7 +17,7 @@ These are the rules I hold myself to when writing. They're also a fair descripti
 
 - **Evaluation and limits come first.** I don't just restate architectures and metrics. I care about what problem a model solves, how it was evaluated, and which numbers have no independent validation yet. That's why every post ends with a section on what the work currently **cannot** do.
 - **Sources are kept distinct.** A company blog post, a preprint and a peer-reviewed paper do not carry the same weight, so I say which is which and link the original. Where two official sources disagree — the same database reported at different sizes on a website and in its paper, say — I note the discrepancy rather than picking one.
-- **Three ways in.** To follow a thread, use [Series](../series/); each has an introduction and a suggested order. To find something by keyword or tag, use [Search](../search/); the two combine. To browse by date, see the [Archive](../archives/).
+- **Two ways in.** To follow a thread, use [Series](../series/); each has an introduction and a suggested order. To find something by keyword, tag or date, use [Search](../search/); keywords and tags combine.
 
 ## Currently reading
 
