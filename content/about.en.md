@@ -5,7 +5,7 @@ ShowToc: false
 ShowBreadCrumbs: false
 ---
 
-Write a short introduction about yourself here.
+I’m LFD. This is where I keep my paper notes and technical write-ups. Browse the [tags](../tags/) for a particular topic, or start with the [latest posts](../posts/).
 
 ## Blog stats
 

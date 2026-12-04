@@ -1,10 +1,205 @@
-/* 自定义样式：PaperMod 会自动加载 assets/css/extended/ 下的所有 CSS。 */
-
+/* Shared reading palette, also used by the theme's search and archive pages. */
 :root {
-    /* 正文区宽度。主题默认 720px；想更宽或更窄改这个数即可。 */
-    --main-width: 900px;
-    /* 页头导航栏宽度。主题默认 1024px。 */
-    --nav-width: 1200px;
+    --main-width: 46rem;
+    --nav-width: 62rem;
+    --radius: 4px;
+    --theme: #faf9f5;
+    --entry: #fffefa;
+    --primary: #222923;
+    --content: #313932;
+    --secondary: #58635b;
+    --accent: #226451;
+    --border: #d7dcd3;
+    --tertiary: #b7c2b8;
+    --code-bg: #edf0e9;
+    --code-block-bg: #212824;
+    --font-sans: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+    --font-display: Charter, "Iowan Old Style", Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+}
+
+:root[data-theme="dark"] {
+    --theme: #191d1b;
+    --entry: #202622;
+    --primary: #edf0e8;
+    --content: #d9dfd6;
+    --secondary: #abb6ac;
+    --accent: #91cfb6;
+    --border: #38423b;
+    --tertiary: #526057;
+    --code-bg: #2a322d;
+    --code-block-bg: #222824;
+}
+
+body {
+    font-family: var(--font-sans);
+}
+
+.main:has(> .post-single) {
+    --main-width: 60rem;
+}
+
+body.list {
+    background: var(--theme);
+}
+
+.header {
+    border-bottom: 1px solid var(--border);
+}
+
+.logo > a {
+    font-size: 1.2rem;
+}
+
+.menu a,
+.lang-menu a {
+    font-size: 0.94rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.home-info {
+    min-height: auto;
+    margin: 0;
+    padding-block: clamp(1.5rem, 5vw, 3.75rem) 1.6rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.home-info .entry-header h1,
+.post-title,
+.page-header h1 {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    font-weight: 600;
+    line-height: 1.28;
+    text-wrap: balance;
+}
+
+.home-info .entry-content {
+    max-width: 38rem;
+    color: var(--content);
+    line-height: 1.8;
+}
+
+.home-info .social-icons a svg {
+    width: 19px;
+    height: 19px;
+}
+
+.post-entry {
+    margin: 0;
+    padding: 1.45rem 0;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+    transition: none;
+}
+
+.post-entry:is(:hover, :focus-within, :active) {
+    transform: none;
+}
+
+.post-entry:is(:hover, :focus-within) h2,
+.menu a:hover {
+    color: var(--accent);
+}
+
+.entry-header h2 {
+    font-size: clamp(1.23rem, 2.5vw, 1.48rem);
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.post-entry .entry-content {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--content);
+}
+
+.entry-footer,
+.post-meta {
+    font-variant-numeric: tabular-nums;
+}
+
+.post-header {
+    margin-block: 1.6rem 2rem;
+}
+
+.breadcrumbs {
+    margin-bottom: 0.8rem;
+}
+
+.post-description {
+    color: var(--secondary);
+    line-height: 1.75;
+}
+
+.post-content {
+    font-size: clamp(1.0625rem, 2vw, 1.125rem);
+    line-height: 1.8;
+}
+
+.post-content:lang(zh) {
+    line-height: 1.9;
+}
+
+.post-content :is(h2, h3) {
+    line-height: 1.4;
+    font-weight: 650;
+    margin-block: 1.65em 0.55em;
+}
+
+.post-content h2 {
+    font-size: 1.45em;
+}
+
+.post-content h3 {
+    font-size: 1.18em;
+}
+
+.post-content a:not(.anchor) {
+    color: var(--accent);
+    box-shadow: none;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.post-content blockquote {
+    border-inline-start: 2px solid var(--accent);
+}
+
+.post-content table {
+    font-size: 0.95em;
+}
+
+.post-content table th,
+.post-content table:not(.highlight table, .gist .highlight) td {
+    border: 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.post-content table th {
+    background: var(--code-bg);
+}
+
+@media (max-width: 640px) {
+    .header-nav {
+        line-height: 2.8rem;
+    }
+
+    .home-info {
+        padding-block: 1.25rem;
+    }
+
+    .post-entry {
+        padding-block: 1.1rem;
+    }
 }
 
 /* ---------- 博客统计（{{< blog-stats >}} 短代码） ---------- */
@@ -64,7 +259,7 @@
     display: block;
     height: 100%;
     min-width: 4px;
-    background: var(--secondary);
+    background: var(--accent);
     border-radius: 5px;
 }
 .blog-stats .stat-bar-val {
@@ -82,144 +277,4 @@
     font-size: 14px;
     color: var(--secondary);
     font-variant-numeric: tabular-nums;
-}
-
-/* ---------- 配色与字体：沉稳、偏学术的风格 ---------- */
-/* 想微调颜色，只改下面两组变量即可（浅色 / 深色各一组）。 */
-:root {
-    --radius: 4px;                         /* 圆角收小，主题默认 8px */
-    --theme: rgb(255, 255, 255);           /* 页面背景 */
-    --entry: rgb(255, 255, 255);           /* 卡片背景 */
-    --primary: rgb(22, 30, 41);            /* 标题、主要文字 */
-    --secondary: rgb(92, 103, 117);        /* 次要文字 */
-    --tertiary: rgb(203, 210, 219);
-    --content: rgb(36, 44, 55);            /* 正文 */
-    --code-block-bg: rgb(27, 33, 43);
-    --code-bg: rgb(244, 246, 249);         /* 行内代码、列表页背景 */
-    --border: rgb(225, 229, 235);
-    --accent: rgb(29, 66, 115);            /* 强调色：链接、引用条、统计条 */
-
-    --font-sans: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI",
-        "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
-    /* 标题用衬线体：Mac 上是宋体-简，其他系统没有合适的衬线中文字体时退回黑体 */
-    --font-serif: "Charter", "Iowan Old Style", Georgia, "Songti SC", "Source Han Serif SC",
-        "Noto Serif CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
-    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-}
-
-:root[data-theme="dark"] {
-    --theme: rgb(18, 22, 28);
-    --entry: rgb(26, 31, 39);
-    --primary: rgb(226, 231, 238);
-    --secondary: rgb(146, 156, 169);
-    --tertiary: rgb(58, 66, 77);
-    --content: rgb(200, 207, 216);
-    --code-block-bg: rgb(26, 31, 39);
-    --code-bg: rgb(36, 42, 52);
-    --border: rgb(44, 51, 62);
-    --accent: rgb(140, 178, 226);
-}
-
-body {
-    font-family: var(--font-sans);
-    -webkit-font-smoothing: antialiased;
-}
-
-code, pre, kbd {
-    font-family: var(--font-mono);
-}
-
-/* 标题：衬线体，字重和字号收敛一些 */
-.logo a,
-.post-title,
-.entry-header h2,
-.home-info .entry-header h1,
-.page-header h1,
-.archive-year-header,
-.post-content h1,
-.post-content h2,
-.post-content h3 {
-    font-family: var(--font-serif);
-    font-weight: 600;
-    letter-spacing: 0;
-}
-
-.logo a {
-    font-size: 21px;
-}
-
-.post-title {
-    font-size: 32px;
-    line-height: 1.3;
-}
-
-.post-content {
-    line-height: 1.75;
-}
-
-.post-content h2 {
-    font-size: 25px;
-    margin-top: 40px;
-    padding-bottom: 6px;
-    border-bottom: 1px solid var(--border);
-}
-
-.post-content h3 {
-    font-size: 20px;
-}
-
-/* 链接：深蓝色，细下划线 */
-.post-content a {
-    color: var(--accent);
-    box-shadow: none;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-    text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
-}
-
-.post-content a:hover {
-    text-decoration-color: var(--accent);
-}
-
-.post-content blockquote {
-    border-inline-start: 3px solid var(--accent);
-    color: var(--secondary);
-}
-
-/* 表格：只留横线，表头用浅底 */
-.post-content table {
-    font-size: 15px;
-}
-
-.post-content table th,
-.post-content table td {
-    border: 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.post-content table th {
-    background: var(--code-bg);
-    font-weight: 600;
-    border-bottom: 1px solid var(--tertiary);
-}
-
-/* 文章卡片：去掉悬浮放大感，用细边框 */
-.post-entry {
-    border: 1px solid var(--border);
-    box-shadow: none;
-}
-
-.post-entry:active {
-    transform: none;
-}
-
-.post-tags a,
-.terms-tags a {
-    border-radius: var(--radius);
-    font-weight: 400;
-}
-
-.blog-stats .stat-bar-fill {
-    background: var(--accent);
 }

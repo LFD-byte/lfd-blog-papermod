@@ -36,7 +36,7 @@ params:
   DateFormat: "2006-01-02"
 
   ShowReadingTime: true
-  ShowWordCount: true
+  ShowWordCount: false
   ShowShareButtons: false
   ShowPostNavLinks: true
   displayFullLangName: true   # 语言切换按钮显示"中文 / English"而不是语言代码
@@ -79,12 +79,12 @@ languages:
     weight: 1
     title: "LFD 的博客"
     params:
-      description: "LFD 的个人博客"
+      description: "LFD 的论文阅读与技术笔记"
       # 首页信息栏（想换成头像 + 简介的样式，把 profileMode.enabled 改为 true）
       homeInfoParams:
-        Title: "你好"
+        Title: "论文与技术笔记"
         Content: >
-          欢迎来到我的博客。这里记录我的学习、思考与日常。
+          我把读过的论文记在这里。最近在读基因组学和医学 AI，尤其关心模型怎样评估，以及结果能说明什么。
       profileMode:
         enabled: false
         title: "LFD"
@@ -110,11 +110,11 @@ languages:
     weight: 2
     title: "LFD's Blog"
     params:
-      description: "LFD's personal blog"
+      description: "Paper notes and technical writing by LFD"
       homeInfoParams:
-        Title: "Hello"
+        Title: "Papers and technical notes"
         Content: >
-          Welcome to my blog — notes on what I'm learning, thinking about, and doing.
+          I keep notes here on the papers I read. Lately I’ve been reading about genomics and medical AI, with an eye on how models are evaluated and what their results tell us.
       profileMode:
         enabled: false
         title: "LFD"
