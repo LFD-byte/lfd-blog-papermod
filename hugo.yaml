@@ -82,7 +82,7 @@ languages:
       description: "LFD 的个人博客"
       # 首页信息栏（想换成头像 + 简介的样式，把 profileMode.enabled 改为 true）
       homeInfoParams:
-        Title: "你好 👋"
+        Title: "你好"
         Content: >
           欢迎来到我的博客。这里记录我的学习、思考与日常。
       profileMode:
@@ -112,7 +112,7 @@ languages:
     params:
       description: "LFD's personal blog"
       homeInfoParams:
-        Title: "Hi there 👋"
+        Title: "Hello"
         Content: >
           Welcome to my blog — notes on what I'm learning, thinking about, and doing.
       profileMode:
