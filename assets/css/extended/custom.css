@@ -1,0 +1,8 @@
+/* 自定义样式：PaperMod 会自动加载 assets/css/extended/ 下的所有 CSS。 */
+
+:root {
+    /* 正文区宽度。主题默认 720px；想更宽或更窄改这个数即可。 */
+    --main-width: 900px;
+    /* 页头导航栏宽度。主题默认 1024px。 */
+    --nav-width: 1200px;
+}
