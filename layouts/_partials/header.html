@@ -96,7 +96,9 @@
             <li>
                 <a href="{{ .URL | absLangURL }}" title="{{ .Title | default .Name }} {{- cond $is_search (" (Alt + /)" | safeHTMLAttr) ("" | safeHTMLAttr ) }}"
                 {{- cond $is_search (" accesskey=/" | safeHTMLAttr) ("" | safeHTMLAttr ) }}>
-                    <span {{- if eq $menu_item_url $page_url }} class="active" {{- end }}>
+                    {{- /* 自定义：前缀匹配，使 /posts/<文章>/ 和 /series/<专题>/ 也能高亮对应菜单项 */ -}}
+                    {{- $active := or (eq $menu_item_url $page_url) (and (ne $menu_item_url (absLangURL "/")) (hasPrefix $page_url $menu_item_url)) -}}
+                    <span {{- if $active }} class="active" {{- end }}>
                         {{- .Pre }}
                         {{- .Name -}}
                         {{ .Post -}}

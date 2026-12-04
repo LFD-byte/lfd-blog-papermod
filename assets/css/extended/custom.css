@@ -202,6 +202,70 @@ summary:focus-visible {
     }
 }
 
+/* ---------- 名片模式首页（profileMode） ---------- */
+.main .profile {
+    min-height: calc(100vh - var(--header-height) - var(--footer-height) - 8rem);
+}
+
+.profile .profile_inner {
+    gap: 1.1rem;
+}
+
+.profile img {
+    border: 1px solid var(--border);
+}
+
+.profile .profile_inner h1 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 2.6rem);
+    font-weight: 600;
+    letter-spacing: 0;
+}
+
+.profile .profile_inner > span {
+    max-width: 34rem;
+    font-size: 1.02rem;
+    line-height: 1.8;
+    color: var(--content);
+    text-wrap: pretty;
+}
+
+.profile .buttons {
+    max-width: none;
+    gap: 0.7rem;
+}
+
+.profile .button {
+    padding: 0.42rem 1rem;
+    font-size: 0.95rem;
+    color: var(--primary);
+    background: var(--entry);
+    border: 1px solid var(--border);
+    box-shadow: none;
+    transition: none;
+}
+
+.profile .button:hover {
+    color: var(--accent);
+    background: var(--entry);
+    border-color: var(--accent);
+}
+
+.profile .button-inner {
+    font-weight: 400;
+}
+
+/* 专题页底部的返回入口 */
+.series-back {
+    margin-top: 2.2rem;
+    font-size: 0.94rem;
+}
+
+.series-back a {
+    color: var(--accent);
+}
+
 /* ---------- 站点概览（{{< blog-stats >}} 短代码） ---------- */
 .site-stats {
     margin-top: 2.2rem;

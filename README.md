@@ -53,6 +53,17 @@ hugo new content posts/my-new-post.en.md    # 英文
 涉及的文件（均为覆盖主题的同名文件，`themes/PaperMod` 零改动）：`layouts/search.html`、`layouts/index.json`、`assets/js/fastsearch.js`。
 标签总览页 `/tags/` 和单个标签页 `/tags/<标签>/` 仍然保留，只是从顶栏移除了入口。
 
+## 首页与站点图标
+
+- 首页用的是 PaperMod 的名片模式（`profileMode.enabled: true`），显示头像、简介和按钮，**不显示文章列表**。
+  想换回「欢迎语 + 最新文章流」，把 `hugo.yaml` 里两处 `profileMode.enabled` 改成 `false`，旁边的 `homeInfoParams` 会重新生效。
+- 加头像：把方图放到 `assets/images/avatar.jpg`，再把两处 `imageUrl` 填成 `"images/avatar.jpg"`。
+  放在 `assets/` 下 Hugo 会按 `imageWidth`/`imageHeight` 自动缩放；放 `static/` 则不处理，要自己先裁好。
+- 站点图标在 `static/` 下（`favicon.svg` 和三个 PNG），由 `hugo.yaml` 的 `params.assets` 指向。
+  换图标时替换这几个文件即可，尺寸分别是 16、32 和 180 像素。
+- `socialIcons` 按语言分别配置（在 `languages.zh.params` 和 `languages.en.params` 下），
+  因为中英文的 RSS 地址不同：`/index.xml` 和 `/en/index.xml`。
+
 ## 构建
 
 ```bash

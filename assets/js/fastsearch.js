@@ -55,22 +55,34 @@ if (input && list) {
         };
     };
 
-    // 先做精确子串匹配（中文友好且结果可预期），没有命中时才退回 Fuse 的模糊匹配
+    // 先做精确子串匹配（中文友好且结果可预期），没有命中时才退回 Fuse 的模糊匹配。
+    // 空格分词：要求每个词都命中（可以分别落在标题、标签、摘要或正文里）。
     const hitsFor = (q) => {
         if (!q) return null;
         if (!records.length) return null;
-        const nq = lower(q);
+        const terms = q.split(/\s+/).map(lower).filter(Boolean);
+        if (!terms.length) return null;
+
         const exact = [];
         for (const d of records) {
-            const inTitle = lower(d.title).includes(nq);
-            const inTags = (d.tags || []).some((t) => lower(t).includes(nq));
-            const inDesc = lower(d.description).includes(nq);
-            const inBody = lower(d.content).includes(nq);
-            if (inTitle || inTags || inDesc || inBody) {
+            const title = lower(d.title);
+            const tags = (d.tags || []).map(lower).join(' ');
+            const desc = lower(d.description);
+            const body = lower(d.content);
+            let best = 9;
+            let bodyTerm = null;
+            const all = terms.every((t) => {
+                if (title.includes(t)) { best = Math.min(best, 0); return true; }
+                if (tags.includes(t)) { best = Math.min(best, 1); return true; }
+                if (desc.includes(t)) { best = Math.min(best, 2); return true; }
+                if (body.includes(t)) { best = Math.min(best, 3); if (!bodyTerm) bodyTerm = t; return true; }
+                return false;
+            });
+            if (all) {
                 exact.push({
                     path: pathOf(d.permalink),
-                    rank: inTitle ? 0 : inTags ? 1 : inDesc ? 2 : 3,
-                    snippet: inBody && !inTitle ? snippetOf(d.content, q) : null
+                    rank: best,
+                    snippet: bodyTerm ? snippetOf(d.content, bodyTerm) : null
                 });
             }
         }
@@ -180,7 +192,7 @@ if (input && list) {
         restore();
         apply();
         try {
-            const res = await fetch('../index.json');
+            const res = await fetch(list.dataset.indexUrl || '../index.json');
             if (!res.ok) throw new Error('index ' + res.status);
             records = await res.json();
             if (window.Fuse) fuse = new window.Fuse(records, fuseOptions());

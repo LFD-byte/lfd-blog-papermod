@@ -30,7 +30,15 @@ taxonomies:
 
 params:
   env: production
-  author: "LFD"               # TODO: 改成你的名字
+
+  # 站点图标，文件在 static/ 下
+  assets:
+    favicon: "favicon.svg"
+    favicon16x16: "favicon-16x16.png"
+    favicon32x32: "favicon-32x32.png"
+    apple_touch_icon: "apple-touch-icon.png"
+    safari_pinned_tab: "favicon.svg"
+  author: "LFD"
   defaultTheme: auto          # auto / light / dark
   disableThemeToggle: false
   DateFormat: "2006-01-02"
@@ -49,14 +57,6 @@ params:
   hidemeta: false
   hideSummary: false
 
-  socialIcons:                # TODO: 换成你自己的链接，不需要的删掉
-    - name: github
-      url: "https://github.com/LFD-byte"
-    - name: email
-      url: "mailto:huifali.life@gmail.com"
-    - name: rss
-      url: "/index.xml"
-
   # 站内搜索（Fuse.js）
   fuseOpts:
     isCaseSensitive: false
@@ -65,7 +65,7 @@ params:
     distance: 1000
     threshold: 0.4
     minMatchCharLength: 0
-    keys: ["title", "permalink", "summary", "content"]
+    keys: ["title", "tags", "description", "summary", "content"]
 
 # ---------------------------------------------------------------------------
 # 多语言：中文为默认语言，英文在 /en/ 下。
@@ -105,6 +105,13 @@ languages:
             url: /series/
           - name: 关于
             url: /about/
+      socialIcons:
+        - name: github
+          url: "https://github.com/LFD-byte"
+        - name: email
+          url: "mailto:huifali.life@gmail.com"
+        - name: rss
+          url: "/index.xml"
     menu:
       main:
         - {identifier: posts,    name: 文章, pageRef: /posts,    weight: 10}
@@ -138,6 +145,13 @@ languages:
             url: /en/series/
           - name: About
             url: /en/about/
+      socialIcons:
+        - name: github
+          url: "https://github.com/LFD-byte"
+        - name: email
+          url: "mailto:huifali.life@gmail.com"
+        - name: rss
+          url: "/en/index.xml"
     menu:
       main:
         - {identifier: posts,    name: Posts,   pageRef: /posts,    weight: 10}

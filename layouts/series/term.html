@@ -4,6 +4,7 @@
 {{- $posts := partial "series-posts.html" . }}
 
 <header class="page-header">
+  {{- partial "breadcrumbs.html" . }}
   <h1>{{ .Title }}</h1>
   <div class="post-description">
     {{- if $zh }}专题 · 共 {{ len $posts }} 篇{{ else }}Series · {{ len $posts }} {{ cond (eq (len $posts) 1) "post" "posts" }}{{ end -}}
@@ -23,5 +24,7 @@
   </li>
   {{- end }}
 </ol>
+
+<p class="series-back"><a href="{{ "series/" | relLangURL }}">{{ if $zh }}← 所有专题{{ else }}← All series{{ end }}</a></p>
 
 {{- end }}{{/* end main */}}

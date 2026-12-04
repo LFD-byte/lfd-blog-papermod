@@ -9,7 +9,7 @@
 {{- range $i, $p := $posts }}{{ if eq $p.RelPermalink $cur.RelPermalink }}{{ $idx = add $i 1 }}{{ end }}{{ end }}
 <aside class="post-series">
   <div class="post-series-head">
-    {{ if $zh }}专题{{ else }}Series{{ end }}：<a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{ if $zh }}专题：{{ else }}Series: {{ end }}<a href="{{ .RelPermalink }}">{{ .Title }}</a>
     {{- if $idx }} <span class="post-series-pos">{{ $idx }} / {{ len $posts }}</span>{{ end }}
   </div>
   {{- if gt (len $posts) 10 }}
