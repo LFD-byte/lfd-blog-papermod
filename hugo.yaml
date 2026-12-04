@@ -1,0 +1,120 @@
+baseURL: "https://example.org/"   # TODO: 部署前改成你的真实域名
+title: "LFD 的博客"
+theme: PaperMod
+defaultContentLanguage: zh
+locale: zh-CN
+hasCJKLanguage: true          # 中文字数统计 / 阅读时间更准确
+
+enableRobotsTXT: true
+enableEmoji: true
+buildDrafts: false
+buildFuture: false
+
+pagination:
+  pagerSize: 10
+
+minify:
+  disableXML: true
+  minifyOutput: true
+
+# 首页输出 JSON 供站内搜索使用
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+taxonomies:
+  category: categories
+  tag: tags
+  series: series
+
+params:
+  env: production
+  description: "LFD 的个人博客"
+  author: "LFD"               # TODO: 改成你的名字
+  defaultTheme: auto          # auto / light / dark
+  disableThemeToggle: false
+  DateFormat: "2006-01-02"
+
+  ShowReadingTime: true
+  ShowWordCount: true
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  ShowCodeCopyButtons: true
+  ShowRssButtonInSectionTermList: true
+  ShowToc: true
+  TocOpen: false
+  comments: false
+  hidemeta: false
+  hideSummary: false
+
+  # 首页信息栏（想换成头像 + 简介的样式，把 profileMode.enabled 改为 true）
+  homeInfoParams:
+    Title: "你好 👋"
+    Content: >
+      欢迎来到我的博客。这里记录我的学习、思考与日常。
+
+  profileMode:
+    enabled: false
+    title: "LFD"
+    subtitle: "一句话介绍自己"
+    imageUrl: ""              # 例如 "/images/avatar.png"（放在 static/images/ 下）
+    imageWidth: 120
+    imageHeight: 120
+    buttons:
+      - name: 文章
+        url: /posts/
+      - name: 关于
+        url: /about/
+
+  socialIcons:                # TODO: 换成你自己的链接，不需要的删掉
+    - name: github
+      url: "https://github.com/LFD-byte"
+    - name: email
+      url: "mailto:huifali.life@gmail.com"
+    - name: rss
+      url: "/index.xml"
+
+  # 站内搜索（Fuse.js）
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.4
+    minMatchCharLength: 0
+    keys: ["title", "permalink", "summary", "content"]
+
+menu:
+  main:
+    - identifier: posts
+      name: 文章
+      url: /posts/
+      weight: 10
+    - identifier: archives
+      name: 归档
+      url: /archives/
+      weight: 20
+    - identifier: tags
+      name: 标签
+      url: /tags/
+      weight: 30
+    - identifier: search
+      name: 搜索
+      url: /search/
+      weight: 40
+    - identifier: about
+      name: 关于
+      url: /about/
+      weight: 50
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true            # 允许在 Markdown 中写原生 HTML
+  highlight:
+    noClasses: false
+    codeFences: true
+    guessSyntax: true
