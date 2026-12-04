@@ -202,139 +202,15 @@ summary:focus-visible {
     }
 }
 
-/* ---------- 博客统计（{{< blog-stats >}} 短代码） ---------- */
-.blog-stats .stat-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 12px;
-    margin: 24px 0 12px;
-}
-.blog-stats .stat-tile {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    padding: 16px;
-    background: var(--entry);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-}
-.blog-stats .stat-num {
-    font-size: 28px;
-    font-weight: 700;
-    line-height: 1.2;
-    color: var(--primary);
-    font-variant-numeric: tabular-nums;
-}
-.blog-stats .stat-label,
-.blog-stats .stat-note {
-    font-size: 14px;
-    color: var(--secondary);
-}
-.blog-stats .stat-bars {
-    display: grid;
-    gap: 8px;
-    margin: 12px 0 24px;
-}
-.blog-stats .stat-bar-row {
-    display: grid;
-    grid-template-columns: minmax(90px, 180px) 1fr 2.5em;
-    align-items: center;
-    gap: 12px;
-    font-size: 15px;
-}
-.blog-stats .stat-bar-key {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-    color: var(--primary);
-    box-shadow: none;
-}
-.blog-stats .stat-bar-track {
-    height: 10px;
-    background: var(--code-bg);
-    border-radius: 5px;
-    overflow: hidden;
-}
-.blog-stats .stat-bar-fill {
-    display: block;
-    height: 100%;
-    min-width: 4px;
-    background: var(--accent);
-    border-radius: 5px;
-}
-.blog-stats .stat-bar-val {
-    text-align: right;
-    color: var(--secondary);
-    font-variant-numeric: tabular-nums;
-}
-.blog-stats .stat-list li {
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-}
-.blog-stats .stat-list-val {
-    flex-shrink: 0;
-    font-size: 14px;
-    color: var(--secondary);
-    font-variant-numeric: tabular-nums;
-}
-
-/* ---------- 归档页（配合 layouts/archives.html） ---------- */
-.archive-year,
-.archive-year:not(:last-of-type) {
-    margin-top: 2.5rem;
-    border-bottom: 0;
-}
-
-.archive-year-header {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin: 0;
-    padding-bottom: 0.55rem;
-    border-bottom: 1px solid var(--tertiary);
-    font-family: var(--font-display);
-    font-size: 1.5rem;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-}
-
-.archive-year-header .archive-count {
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
-    font-weight: 400;
-    color: var(--secondary);
-}
-
-.archive-list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.archive-item {
-    display: grid;
-    grid-template-columns: 3.75rem 1fr;
-    column-gap: 1.25rem;
-    align-items: baseline;
-    padding: 0.8rem 0;
-    border-bottom: 1px solid var(--border);
-}
-
-.archive-item time {
+/* ---------- 站点概览（{{< blog-stats >}} 短代码） ---------- */
+.site-stats {
+    margin-top: 2.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
     font-size: 0.92rem;
+    line-height: 1.7;
     color: var(--secondary);
     font-variant-numeric: tabular-nums;
-}
-
-.archive-item a {
-    font-size: 1.05rem;
-    line-height: 1.55;
-    color: var(--primary);
-}
-
-.archive-item a:hover {
-    color: var(--accent);
 }
 
 /* ---------- 专题（series） ---------- */
