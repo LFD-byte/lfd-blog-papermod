@@ -1,6 +1,5 @@
 ---
 title: "关于"
-url: /about/
 hidemeta: true
 ShowToc: false
 ShowBreadCrumbs: false
