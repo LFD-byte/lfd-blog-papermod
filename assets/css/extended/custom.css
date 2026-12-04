@@ -640,3 +640,49 @@ summary:focus-visible {
         margin-left: 0;
     }
 }
+
+/* ---------- 首页题词 ---------- */
+/* 哥特花体，只含这段拉丁文用到的字形，子集后约 12 KB */
+@font-face {
+    font-family: "UnifrakturSubset";
+    src: url("/fonts/unifraktur-subset.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+.home-epigraph {
+    max-width: 36rem;
+    margin: 1.4rem auto 0;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--border);
+    border-inline-start: 0;
+    text-align: center;
+}
+
+.home-epigraph-la {
+    margin: 0 0 0.9rem;
+    font-family: "UnifrakturSubset", var(--font-display);
+    font-size: clamp(1.15rem, 2.6vw, 1.5rem);
+    line-height: 1.6;
+    color: var(--primary);
+    text-wrap: pretty;
+}
+
+.home-epigraph-tr {
+    margin: 0 0 0.7rem;
+    font-size: 0.95rem;
+    line-height: 1.85;
+    color: var(--secondary);
+    text-wrap: pretty;
+}
+
+.home-epigraph-cite {
+    font-size: 0.85rem;
+    font-style: normal;
+    color: var(--tertiary);
+}
+
+.home-epigraph-cite em {
+    font-style: italic;
+}

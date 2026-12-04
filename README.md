@@ -64,6 +64,28 @@ hugo new content posts/my-new-post.en.md    # 英文
 - `socialIcons` 按语言分别配置（在 `languages.zh.params` 和 `languages.en.params` 下），
   因为中英文的 RSS 地址不同：`/index.xml` 和 `/en/index.xml`。
 
+## 首页题词
+
+首页名片下方的拉丁文题词在 `layouts/_partials/index_profile.html`（覆盖主题同名文件）里，中英文各一份译文。
+拉丁文用哥特花体 UnifrakturMaguntia（SIL OFL 许可），字体已按这段文字做了子集化，
+只含用到的 66 个字形，`static/fonts/unifraktur-subset.woff2` 约 12 KB。
+
+**改题词文字时要一并更新字体子集**，否则新出现的字母会掉回默认衬线体。重新生成的办法：
+
+```bash
+pip install fonttools brotli
+python3 - <<'EOF'
+from fontTools import subset
+chars = "把题词里用到的全部字符贴在这里"
+opts = subset.Options(); opts.flavor = "woff2"
+font = subset.load_font("UnifrakturMaguntia-Book.ttf", opts)
+s = subset.Subsetter(options=opts); s.populate(text=chars); s.subset(font)
+subset.save_font(font, "static/fonts/unifraktur-subset.woff2", opts)
+EOF
+```
+
+原始字体可从 [google/fonts](https://github.com/google/fonts/tree/main/ofl/unifrakturmaguntia) 下载。
+
 ## 构建
 
 ```bash
