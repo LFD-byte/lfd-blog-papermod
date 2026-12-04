@@ -2,7 +2,7 @@
 title: "AlphaGenome: A DNA Sequence Model for the Non-Coding Genome"
 date: 2026-12-04T23:01:00+04:00
 draft: false
-tags: ["AlphaGenome", "Genomics", "Variant Effect Prediction", "Google DeepMind"]
+tags: ["Genomics", "Google"]
 categories: ["Biology Foundation Models"]
 series: ["Google Biology Models at a Glance"]
 description: "Google DeepMind's sequence-to-function model: 1 Mb of DNA in, thousands of regulatory signals out."

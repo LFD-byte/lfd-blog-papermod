@@ -2,7 +2,7 @@
 title: "CellGemma: An Open Model for Predicting Cell Responses to Drugs and Genetic Perturbations"
 date: 2026-12-04T23:04:00+04:00
 draft: false
-tags: ["CellGemma", "Virtual Cell", "Single-Cell", "Perturbation Prediction", "Gemma", "Google DeepMind"]
+tags: ["Single-Cell", "Google"]
 categories: ["Biology Foundation Models"]
 series: ["Google Biology Models at a Glance"]
 description: "An open-weight model built on Gemma 4 for virtual screening of drugs and gene targets: given a cell and a perturbation, predict the transcriptional response."

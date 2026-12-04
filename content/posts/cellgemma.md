@@ -2,7 +2,7 @@
 title: "CellGemma：预测细胞对药物和基因扰动响应的开放模型"
 date: 2026-12-04T23:04:00+04:00
 draft: false
-tags: ["CellGemma", "虚拟细胞", "单细胞", "扰动预测", "Gemma", "Google DeepMind"]
+tags: ["单细胞", "Google"]
 categories: ["生物大模型"]
 series: ["Google 生物大模型速览"]
 description: "基于 Gemma 4 的开放权重模型，用于虚拟筛选药物和基因靶点：给定细胞和扰动，预测转录组响应。"

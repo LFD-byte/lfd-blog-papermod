@@ -2,7 +2,7 @@
 title: "MedGemma 2: An Open Model for Healthcare Agents"
 date: 2026-12-04T23:05:00+04:00
 draft: false
-tags: ["MedGemma", "Health AI", "Agents", "Gemma", "Google Research"]
+tags: ["Health AI", "Google"]
 categories: ["Biology Foundation Models"]
 series: ["Google Biology Models at a Glance"]
 description: "An open health model built on Gemma 4 that shifts from medical Q&A to tool use: querying records, computing clinical scores, citing literature."

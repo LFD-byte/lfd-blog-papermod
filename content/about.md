@@ -6,3 +6,7 @@ ShowBreadCrumbs: false
 ---
 
 在这里写一段自我介绍。
+
+## 博客统计
+
+{{< blog-stats >}}

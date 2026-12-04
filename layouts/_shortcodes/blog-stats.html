@@ -1,0 +1,96 @@
+{{- /*
+  博客统计：在任意页面里写 {{< blog-stats >}} 即可嵌入。
+  所有数字在构建时自动计算，并且只统计当前语言的文章。
+*/ -}}
+{{- $zh := eq site.Language.Lang "zh" -}}
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+{{- $count := len $posts -}}
+
+{{- $words := 0 -}}
+{{- $minutes := 0 -}}
+{{- range $posts -}}
+  {{- $words = add $words .WordCount -}}
+  {{- $minutes = add $minutes .ReadingTime -}}
+{{- end -}}
+{{- $avg := 0 -}}
+{{- if gt $count 0 }}{{ $avg = div $words $count }}{{ end -}}
+
+{{- $byDate := $posts.ByDate -}}
+{{- $tags := site.Taxonomies.tags.ByCount -}}
+{{- $cats := site.Taxonomies.categories.ByCount -}}
+{{- $series := site.Taxonomies.series.ByCount -}}
+
+<div class="blog-stats">
+
+  <div class="stat-grid">
+    <div class="stat-tile"><span class="stat-num">{{ lang.FormatNumber 0 $count }}</span><span class="stat-label">{{ cond $zh "文章" "Posts" }}</span></div>
+    <div class="stat-tile"><span class="stat-num">{{ lang.FormatNumber 0 $words }}</span><span class="stat-label">{{ cond $zh "总字数" "Words" }}</span></div>
+    <div class="stat-tile"><span class="stat-num">{{ lang.FormatNumber 0 $avg }}</span><span class="stat-label">{{ cond $zh "篇均字数" "Words per post" }}</span></div>
+    <div class="stat-tile"><span class="stat-num">{{ lang.FormatNumber 0 $minutes }}</span><span class="stat-label">{{ cond $zh "总阅读时长（分钟）" "Minutes of reading" }}</span></div>
+    <div class="stat-tile"><span class="stat-num">{{ len $tags }}</span><span class="stat-label">{{ cond $zh "标签" "Tags" }}</span></div>
+    <div class="stat-tile"><span class="stat-num">{{ len $series }}</span><span class="stat-label">{{ cond $zh "系列" "Series" }}</span></div>
+  </div>
+
+  {{- if gt $count 0 }}
+  <p class="stat-note">
+    {{- $first := index $byDate 0 -}}
+    {{- $last := index $byDate.Reverse 0 -}}
+    {{- if $zh -}}
+      第一篇文章发布于 {{ $first.Date.Format "2006-01-02" }}，最近一篇发布于 {{ $last.Date.Format "2006-01-02" }}。统计于 {{ now.Format "2006-01-02" }} 生成。
+    {{- else -}}
+      First post on {{ $first.Date.Format "2006-01-02" }}; latest on {{ $last.Date.Format "2006-01-02" }}. Generated on {{ now.Format "2006-01-02" }}.
+    {{- end -}}
+  </p>
+
+  {{- /* 每月发文数（最近 12 个有文章的月份） */ -}}
+  {{- $months := first 12 ($posts.GroupByDate "2006-01") -}}
+  {{- $max := 1 -}}
+  {{- range $months }}{{ if gt (len .Pages) $max }}{{ $max = len .Pages }}{{ end }}{{ end }}
+  <h3>{{ cond $zh "每月发文" "Posts per month" }}</h3>
+  <div class="stat-bars">
+    {{- range sort $months "Key" "asc" }}
+    <div class="stat-bar-row">
+      <span class="stat-bar-key">{{ .Key }}</span>
+      <span class="stat-bar-track"><span class="stat-bar-fill" style="width: {{ div (mul (len .Pages) 100.0) $max }}%"></span></span>
+      <span class="stat-bar-val">{{ len .Pages }}</span>
+    </div>
+    {{- end }}
+  </div>
+
+  {{- with $cats }}
+  {{- $cmax := (index . 0).Count }}
+  <h3>{{ cond $zh "分类" "Categories" }}</h3>
+  <div class="stat-bars">
+    {{- range . }}
+    <div class="stat-bar-row">
+      <a class="stat-bar-key" href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>
+      <span class="stat-bar-track"><span class="stat-bar-fill" style="width: {{ div (mul .Count 100.0) $cmax }}%"></span></span>
+      <span class="stat-bar-val">{{ .Count }}</span>
+    </div>
+    {{- end }}
+  </div>
+  {{- end }}
+
+  {{- with $tags }}
+  {{- $tmax := (index . 0).Count }}
+  <h3>{{ cond $zh "标签" "Tags" }}</h3>
+  <div class="stat-bars">
+    {{- range first 15 . }}
+    <div class="stat-bar-row">
+      <a class="stat-bar-key" href="{{ .Page.RelPermalink }}">{{ .Page.Title }}</a>
+      <span class="stat-bar-track"><span class="stat-bar-fill" style="width: {{ div (mul .Count 100.0) $tmax }}%"></span></span>
+      <span class="stat-bar-val">{{ .Count }}</span>
+    </div>
+    {{- end }}
+  </div>
+  {{- end }}
+
+  <h3>{{ cond $zh "篇幅最长的文章" "Longest posts" }}</h3>
+  <ol class="stat-list">
+    {{- range first 5 (sort $posts "WordCount" "desc") }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><span class="stat-list-val">{{ lang.FormatNumber 0 .WordCount }} {{ cond $zh "字" "words" }}</span></li>
+    {{- end }}
+  </ol>
+  {{- end }}
+
+</div>

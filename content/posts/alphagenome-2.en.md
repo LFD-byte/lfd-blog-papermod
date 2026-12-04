@@ -2,7 +2,7 @@
 title: "AlphaGenome 2: Variant Effect Prediction at Cell-Type Resolution"
 date: 2026-12-04T23:03:00+04:00
 draft: false
-tags: ["AlphaGenome", "Genomics", "Single-Cell", "Variant Effect Prediction", "Google DeepMind"]
+tags: ["Genomics", "Single-Cell", "Google"]
 categories: ["Biology Foundation Models"]
 series: ["Google Biology Models at a Glance"]
 description: "The successor to AlphaGenome: a conditional model that predicts the regulatory effects of DNA sequences and variants for a chosen cell type or state."

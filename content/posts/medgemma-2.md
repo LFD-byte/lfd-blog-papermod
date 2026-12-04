@@ -2,7 +2,7 @@
 title: "MedGemma 2：面向医疗智能体的开放模型"
 date: 2026-12-04T23:05:00+04:00
 draft: false
-tags: ["MedGemma", "医疗 AI", "智能体", "Gemma", "Google Research"]
+tags: ["医疗 AI", "Google"]
 categories: ["生物大模型"]
 series: ["Google 生物大模型速览"]
 description: "基于 Gemma 4 的开放医疗模型，重点从医学问答转向工具调用：查病历、算临床评分、引用文献。"

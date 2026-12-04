@@ -2,7 +2,7 @@
 title: "AlphaGenome Atlas: Precomputed Predictions for 9 Billion Single-Base Variants"
 date: 2026-12-04T23:02:00+04:00
 draft: false
-tags: ["AlphaGenome", "Genomics", "Variant Effect Prediction", "Database", "Google DeepMind"]
+tags: ["Genomics", "Google"]
 categories: ["Biology Foundation Models"]
 series: ["Google Biology Models at a Glance"]
 description: "Not a new model but a database: every possible single-base substitution in the human genome, scored in advance with AlphaGenome."

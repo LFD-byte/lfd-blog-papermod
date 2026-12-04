@@ -6,3 +6,80 @@
     /* 页头导航栏宽度。主题默认 1024px。 */
     --nav-width: 1200px;
 }
+
+/* ---------- 博客统计（{{< blog-stats >}} 短代码） ---------- */
+.blog-stats .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin: 24px 0 12px;
+}
+.blog-stats .stat-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    background: var(--entry);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+.blog-stats .stat-num {
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+}
+.blog-stats .stat-label,
+.blog-stats .stat-note {
+    font-size: 14px;
+    color: var(--secondary);
+}
+.blog-stats .stat-bars {
+    display: grid;
+    gap: 8px;
+    margin: 12px 0 24px;
+}
+.blog-stats .stat-bar-row {
+    display: grid;
+    grid-template-columns: minmax(90px, 180px) 1fr 2.5em;
+    align-items: center;
+    gap: 12px;
+    font-size: 15px;
+}
+.blog-stats .stat-bar-key {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    color: var(--primary);
+    box-shadow: none;
+}
+.blog-stats .stat-bar-track {
+    height: 10px;
+    background: var(--code-bg);
+    border-radius: 5px;
+    overflow: hidden;
+}
+.blog-stats .stat-bar-fill {
+    display: block;
+    height: 100%;
+    min-width: 4px;
+    background: var(--secondary);
+    border-radius: 5px;
+}
+.blog-stats .stat-bar-val {
+    text-align: right;
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+}
+.blog-stats .stat-list li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+}
+.blog-stats .stat-list-val {
+    flex-shrink: 0;
+    font-size: 14px;
+    color: var(--secondary);
+    font-variant-numeric: tabular-nums;
+}
